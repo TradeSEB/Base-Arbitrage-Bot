@@ -1,0 +1,59 @@
+[package]
+name = "solana-arbitrage-bot"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "A production-ready Solana arbitrage bot using Jupiter Aggregator v6 API"
+license = "MIT"
+repository = "https://github.com/yourusername/solana-arbitrage-bot"
+
+[dependencies]
+# Solana SDK
+solana-sdk = "1.18"
+solana-client = "1.18"
+solana-transaction-status = "1.18"
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Environment variables
+dotenvy = "0.15"
+
+# Base58 encoding/decoding
+bs58 = "0.5"
+
+# BIP39 mnemonic support
+bip39 = "2.0"
+
+# Time utilities
+chrono = "0.4"
+
+# Number parsing
+rust_decimal = { version = "1.33", features = ["serde-float"] }
+
+# Retry logic
+tokio-retry = "0.3"
+
+# Base64 encoding
+base64 = "0.21"
+
+# Bincode for transaction serialization
+bincode = "1.3"
