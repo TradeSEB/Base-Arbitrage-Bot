@@ -1,0 +1,115 @@
+import { getAddress } from 'viem';
+import type { DexConfig } from '../types.js';
+import {
+  AERODROME_FACTORY,
+  AERODROME_ROUTER,
+  BASESWAP_FACTORY,
+  BASESWAP_ROUTER,
+  PANCAKE_V3_FACTORY,
+  PANCAKE_V3_QUOTER,
+  PANCAKE_V3_ROUTER,
+  SLIPSTREAM_FACTORY_GAUGES_V3,
+  SLIPSTREAM_FACTORY_LEGACY,
+  SLIPSTREAM_QUOTER_LEGACY,
+  SLIPSTREAM_ROUTER_LEGACY,
+  SUSHI_V2_FACTORY,
+  SUSHI_V2_ROUTER,
+  SUSHI_V3_FACTORY,
+  SUSHI_V3_QUOTER,
+  UNISWAP_V2_FACTORY,
+  UNISWAP_V2_ROUTER,
+  UNISWAP_V3_FACTORY,
+  UNISWAP_V3_QUOTER,
+  UNISWAP_V3_ROUTER,
+} from './addresses.js';
+
+const UNI_V3_FEES = [100, 500, 3000, 10000];
+const PANCAKE_V3_FEES = [100, 500, 2500, 10000];
+const SLIPSTREAM_SPACINGS = [1, 10, 50, 100, 200, 2000];
+
+export const BASE_DEXES: DexConfig[] = [
+  {
+    id: 'uniswap-v2',
+    name: 'Uniswap V2',
+    kind: 'v2',
+    factory: getAddress(UNISWAP_V2_FACTORY),
+    router: getAddress(UNISWAP_V2_ROUTER),
+    feeBps: 30,
+    enabled: true,
+  },
+  {
+    id: 'sushiswap-v2',
+    name: 'SushiSwap V2',
+    kind: 'v2',
+    factory: getAddress(SUSHI_V2_FACTORY),
+    router: getAddress(SUSHI_V2_ROUTER),
+    feeBps: 30,
+    enabled: true,
+  },
+  {
+    id: 'baseswap-v2',
+    name: 'BaseSwap V2',
+    kind: 'v2',
+    factory: getAddress(BASESWAP_FACTORY),
+    router: getAddress(BASESWAP_ROUTER),
+    feeBps: 25,
+    enabled: true,
+  },
+  {
+    id: 'aerodrome-v2',
+    name: 'Aerodrome V2',
+    kind: 'aerodrome',
+    factory: getAddress(AERODROME_FACTORY),
+    router: getAddress(AERODROME_ROUTER),
+    enabled: true,
+  },
+  {
+    id: 'uniswap-v3',
+    name: 'Uniswap V3',
+    kind: 'v3',
+    factory: getAddress(UNISWAP_V3_FACTORY),
+    router: getAddress(UNISWAP_V3_ROUTER),
+    quoter: getAddress(UNISWAP_V3_QUOTER),
+    v3Fees: UNI_V3_FEES,
+    enabled: true,
+  },
+  {
+    id: 'pancakeswap-v3',
+    name: 'PancakeSwap V3',
+    kind: 'v3',
+    factory: getAddress(PANCAKE_V3_FACTORY),
+    router: getAddress(PANCAKE_V3_ROUTER),
+    quoter: getAddress(PANCAKE_V3_QUOTER),
+    v3Fees: PANCAKE_V3_FEES,
+    enabled: true,
+  },
+  {
+    id: 'sushiswap-v3',
+    name: 'SushiSwap V3',
+    kind: 'v3',
+    factory: getAddress(SUSHI_V3_FACTORY),
+    quoter: getAddress(SUSHI_V3_QUOTER),
+    v3Fees: UNI_V3_FEES,
+    enabled: true,
+  },
+  {
+    id: 'aerodrome-slipstream',
+    name: 'Aerodrome Slipstream',
+    kind: 'slipstream',
+    factory: getAddress(SLIPSTREAM_FACTORY_LEGACY),
+    router: getAddress(SLIPSTREAM_ROUTER_LEGACY),
+    quoter: getAddress(SLIPSTREAM_QUOTER_LEGACY),
+    tickSpacings: SLIPSTREAM_SPACINGS,
+    enabled: true,
+  },
+  {
+    id: 'aerodrome-slipstream-v3',
+    name: 'Aerodrome Slipstream Gauges V3',
+    kind: 'slipstream',
+    factory: getAddress(SLIPSTREAM_FACTORY_GAUGES_V3),
+    tickSpacings: SLIPSTREAM_SPACINGS,
+    enabled: true,
+  },
+];
+
+export const DEX_BY_ID = new Map(BASE_DEXES.map((dex) => [dex.id, dex]));
